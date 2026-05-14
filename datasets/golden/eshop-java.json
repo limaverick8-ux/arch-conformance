@@ -1,0 +1,63 @@
+{
+  "schema_version": "0.1",
+  "project": "eshop-java",
+  "layers": ["controller", "service", "repository", "domain"],
+  "rules": [
+    {
+      "type": "layer_dependency",
+      "caller": "controller",
+      "callee": "service",
+      "action": "allow",
+      "description": "控制器层可以调用服务层"
+    },
+    {
+      "type": "layer_dependency",
+      "caller": "service",
+      "callee": "repository",
+      "action": "allow",
+      "description": "服务层可以调用仓储层和领域层"
+    },
+    {
+      "type": "layer_dependency",
+      "caller": "service",
+      "callee": "domain",
+      "action": "allow",
+      "description": "服务层可以调用仓储层和领域层"
+    },
+    {
+      "type": "layer_dependency",
+      "caller": "controller",
+      "callee": "repository",
+      "action": "deny",
+      "description": "控制器层禁止直接调用仓储层"
+    },
+    {
+      "type": "package_isolation",
+      "source_package": "com.eshop.catalog",
+      "target_package": "com.eshop.order",
+      "action": "deny",
+      "description": "com.eshop.catalog 包禁止访问 com.eshop.order 包"
+    },
+    {
+      "type": "package_isolation",
+      "source_package": "com.eshop.catalog",
+      "target_package": "com.eshop.user",
+      "action": "deny",
+      "description": "com.eshop.catalog 包禁止访问 com.eshop.user 包"
+    },
+    {
+      "type": "package_isolation",
+      "source_package": "com.eshop.order",
+      "target_package": "com.eshop.user",
+      "action": "deny",
+      "description": "com.eshop.order 包禁止访问 com.eshop.user 包"
+    },
+    {
+      "type": "package_isolation",
+      "source_package": "com.eshop.user",
+      "target_package": "com.eshop.order",
+      "action": "deny",
+      "description": "com.eshop.user 包禁止访问 com.eshop.order 包"
+    }
+  ]
+}

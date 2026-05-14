@@ -1,0 +1,26 @@
+{
+  "version": "0.1",
+  "description": "Few-shot examples for rule extraction. Each item provides a user message (input) and the expected assistant message (output, a JSON string).",
+  "examples": [
+    {
+      "name": "basic_layered_allow_and_deny",
+      "input": "# spring-petclinic 架构设计\n\n本系统采用经典三层架构。\n\n## 层间依赖规则\n\n- controller 层可以调用 service 层。\n- service 层可以调用 repository 层。\n- controller 层禁止直接调用 repository 层。\n",
+      "output": "{\"schema_version\":\"0.1\",\"project\":\"spring-petclinic 架构设计\",\"layers\":[\"controller\",\"service\",\"repository\"],\"rules\":[{\"type\":\"layer_dependency\",\"caller\":\"controller\",\"callee\":\"service\",\"action\":\"allow\",\"description\":\"controller 层可以调用 service 层\"},{\"type\":\"layer_dependency\",\"caller\":\"service\",\"callee\":\"repository\",\"action\":\"allow\",\"description\":\"service 层可以调用 repository 层\"},{\"type\":\"layer_dependency\",\"caller\":\"controller\",\"callee\":\"repository\",\"action\":\"deny\",\"description\":\"controller 层禁止直接调用 repository 层\"}]}"
+    },
+    {
+      "name": "package_isolation",
+      "input": "# eshop-java 架构设计\n\n## 包隔离规则\n\n- com.example.web 包禁止访问 com.example.dao 包。\n- com.example.api 包可以访问 com.example.service 包。\n",
+      "output": "{\"schema_version\":\"0.1\",\"project\":\"eshop-java 架构设计\",\"layers\":[],\"rules\":[{\"type\":\"package_isolation\",\"source_package\":\"com.example.web\",\"target_package\":\"com.example.dao\",\"action\":\"deny\",\"description\":\"com.example.web 包禁止访问 com.example.dao 包\"},{\"type\":\"package_isolation\",\"source_package\":\"com.example.api\",\"target_package\":\"com.example.service\",\"action\":\"allow\",\"description\":\"com.example.api 包可以访问 com.example.service 包\"}]}"
+    },
+    {
+      "name": "multi_callee_expansion",
+      "input": "# demo-app 架构设计\n\n## 层间依赖规则\n\n- service 层可以调用 repository 和 domain 层。\n- 控制器层禁止访问 repository 和 dto 层。\n",
+      "output": "{\"schema_version\":\"0.1\",\"project\":\"demo-app 架构设计\",\"layers\":[\"controller\",\"service\",\"repository\",\"domain\",\"dto\"],\"rules\":[{\"type\":\"layer_dependency\",\"caller\":\"service\",\"callee\":\"repository\",\"action\":\"allow\",\"description\":\"service 层可以调用 repository 和 domain 层\"},{\"type\":\"layer_dependency\",\"caller\":\"service\",\"callee\":\"domain\",\"action\":\"allow\",\"description\":\"service 层可以调用 repository 和 domain 层\"},{\"type\":\"layer_dependency\",\"caller\":\"controller\",\"callee\":\"repository\",\"action\":\"deny\",\"description\":\"控制器层禁止访问 repository 和 dto 层\"},{\"type\":\"layer_dependency\",\"caller\":\"controller\",\"callee\":\"dto\",\"action\":\"deny\",\"description\":\"控制器层禁止访问 repository 和 dto 层\"}]}"
+    },
+    {
+      "name": "empty_document",
+      "input": "# 项目背景\n\n本文档介绍系统部署环境与运维约定，与架构依赖无关。\n\n## 部署说明\n\n- 使用 Kubernetes 部署。\n- 日志通过 ELK 收集。\n",
+      "output": "{\"schema_version\":\"0.1\",\"project\":\"项目背景\",\"layers\":[],\"rules\":[]}"
+    }
+  ]
+}

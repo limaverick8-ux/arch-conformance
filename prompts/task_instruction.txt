@@ -1,0 +1,19 @@
+TASK
+Extract every architectural dependency rule and every package isolation rule from the design document below. Output a single JSON object that strictly follows the schema described in the system message. Do not include any explanation.
+
+CONTEXT GUIDELINES
+- The document is written in Chinese and/or English. Process both faithfully.
+- Pay primary attention to sections whose headings contain key phrases such as "层间依赖规则", "包隔离规则", "依赖约束", "Layer Dependency", "Package Isolation". Other sections are usually decorative and rarely yield rules.
+- Each bullet item under such a heading typically encodes exactly one rule sentence. Translate it into the canonical JSON shape.
+- Preserve the source sentence in the `description` field (lightly trimmed) so reviewers can trace each rule back to the document.
+- If the same constraint is restated multiple times, emit it only once.
+
+OUTPUT
+Return only the JSON object. No code fences. No commentary. No leading or trailing whitespace beyond the JSON itself.
+
+DOCUMENT
+================================================================
+{{DOCUMENT}}
+================================================================
+
+Now produce the JSON.

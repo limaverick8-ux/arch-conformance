@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1",
+  "project": "petclinic",
+  "layers": ["controller", "service", "repository", "domain", "dto"],
+  "rules": [
+    {
+      "type": "layer_dependency",
+      "caller": "controller",
+      "callee": "service",
+      "action": "allow",
+      "description": "controller 层可以调用 service 层"
+    },
+    {
+      "type": "layer_dependency",
+      "caller": "service",
+      "callee": "repository",
+      "action": "allow",
+      "description": "service 层可以调用 repository 层"
+    },
+    {
+      "type": "layer_dependency",
+      "caller": "service",
+      "callee": "domain",
+      "action": "allow",
+      "description": "service 层可以调用 domain 层"
+    },
+    {
+      "type": "layer_dependency",
+      "caller": "controller",
+      "callee": "repository",
+      "action": "deny",
+      "description": "controller 层禁止直接调用 repository 层"
+    },
+    {
+      "type": "layer_dependency",
+      "caller": "repository",
+      "callee": "service",
+      "action": "deny",
+      "description": "repository 层禁止反向调用 service 层"
+    },
+    {
+      "type": "package_isolation",
+      "source_package": "com.example.petclinic.web",
+      "target_package": "com.example.petclinic.dao",
+      "action": "deny",
+      "description": "com.example.petclinic.web 包禁止访问 com.example.petclinic.dao 包"
+    }
+  ]
+}

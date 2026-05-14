@@ -1,0 +1,77 @@
+{
+  "schema_version": "0.1",
+  "project": "realworld-app",
+  "layers": ["controller", "facade", "service", "repository", "domain", "dto"],
+  "rules": [
+    {
+      "type": "layer_dependency",
+      "caller": "controller",
+      "callee": "facade",
+      "action": "allow",
+      "description": "controller 层可以调用 facade 层"
+    },
+    {
+      "type": "layer_dependency",
+      "caller": "facade",
+      "callee": "service",
+      "action": "allow",
+      "description": "facade 层可以调用 service 层"
+    },
+    {
+      "type": "layer_dependency",
+      "caller": "service",
+      "callee": "repository",
+      "action": "allow",
+      "description": "service 层可以调用 repository 层"
+    },
+    {
+      "type": "layer_dependency",
+      "caller": "service",
+      "callee": "domain",
+      "action": "allow",
+      "description": "service 层可以调用 domain 层"
+    },
+    {
+      "type": "layer_dependency",
+      "caller": "controller",
+      "callee": "service",
+      "action": "deny",
+      "description": "controller 层禁止直接调用 service 层（必须经过 facade）"
+    },
+    {
+      "type": "layer_dependency",
+      "caller": "controller",
+      "callee": "repository",
+      "action": "deny",
+      "description": "controller 层禁止直接调用 repository 层"
+    },
+    {
+      "type": "layer_dependency",
+      "caller": "repository",
+      "callee": "service",
+      "action": "deny",
+      "description": "repository 层禁止反向调用 service 层和 facade 层"
+    },
+    {
+      "type": "layer_dependency",
+      "caller": "repository",
+      "callee": "facade",
+      "action": "deny",
+      "description": "repository 层禁止反向调用 service 层和 facade 层"
+    },
+    {
+      "type": "package_isolation",
+      "source_package": "com.realworld.api.controller",
+      "target_package": "com.realworld.infra.persistence",
+      "action": "deny",
+      "description": "com.realworld.api.controller 包禁止访问 com.realworld.infra.persistence 包"
+    },
+    {
+      "type": "package_isolation",
+      "source_package": "com.realworld.domain",
+      "target_package": "com.realworld.api",
+      "action": "deny",
+      "description": "com.realworld.domain 包不允许依赖 com.realworld.api 包"
+    }
+  ]
+}
