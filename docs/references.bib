@@ -1,0 +1,284 @@
+% =============================================================
+%  毕业论文参考文献库 (BibTeX 格式)
+%  作者：李佳磊 (22302010024) · 复旦大学计算与智能创新学院
+%  题目：基于大语言模型的架构设计规约自动提取与一致性检测方法研究
+%
+%  说明：
+%  · 引用 key 命名规则：作者姓 + 年份 + 关键词缩写
+%  · 中文期刊/会议保留中文字段；GB/T 7714 渲染时按译注处理
+%  · 同主题文献按"经典 → 综述 → 近作"顺序排列
+%  · 状态标记：
+%      [已核对] 标题/年份/出处已二次核对，可直接引用
+%      [待核对] 引用占位，发表细节需在 W3 前核对
+% =============================================================
+
+
+%% =============================================================
+%% 1. 软件架构基础与架构漂移
+%% =============================================================
+
+@book{bass2021software,
+  author    = {Len Bass and Paul Clements and Rick Kazman},
+  title     = {Software Architecture in Practice},
+  edition   = {4},
+  publisher = {Addison-Wesley},
+  year      = {2021},
+  isbn      = {9780136886099},
+  note      = {[已核对]}
+}
+
+@article{perry1992foundations,
+  author  = {Dewayne E. Perry and Alexander L. Wolf},
+  title   = {Foundations for the Study of Software Architecture},
+  journal = {ACM SIGSOFT Software Engineering Notes},
+  volume  = {17},
+  number  = {4},
+  pages   = {40--52},
+  year    = {1992},
+  doi     = {10.1145/141874.141884},
+  note    = {[已核对] 经典文献，提出 "architectural drift" 与 "architectural erosion" 概念。}
+}
+
+@article{vandergraaf2009archerosion,
+  author  = {Jilles van Gurp and Jan Bosch},
+  title   = {Design Erosion: Problems and Causes},
+  journal = {Journal of Systems and Software},
+  volume  = {61},
+  number  = {2},
+  pages   = {105--119},
+  year    = {2002},
+  doi     = {10.1016/S0164-1212(01)00152-2},
+  note    = {[已核对] 架构腐化驱动因素的系统化分析。}
+}
+
+
+%% =============================================================
+%% 2. 架构一致性检查 - 经典方法
+%% =============================================================
+
+@article{murphy2001reflexion,
+  author  = {Gail C. Murphy and David Notkin and Kevin J. Sullivan},
+  title   = {Software Reflexion Models: Bridging the Gap between Design and Implementation},
+  journal = {IEEE Transactions on Software Engineering},
+  volume  = {27},
+  number  = {4},
+  pages   = {364--380},
+  year    = {2001},
+  doi     = {10.1109/32.917525},
+  note    = {[已核对] 反射模型奠基性论文。}
+}
+
+@inproceedings{terra2009dcl,
+  author    = {Ricardo Terra and Marco Tulio Valente},
+  title     = {A Dependency Constraint Language to Manage Object-Oriented Software Architectures},
+  booktitle = {Software: Practice and Experience},
+  volume    = {39},
+  number    = {12},
+  pages     = {1073--1094},
+  year      = {2009},
+  doi       = {10.1002/spe.931},
+  note      = {[已核对] DCL 依赖约束语言原始提案。}
+}
+
+@article{passos2010dclcheck,
+  author  = {L{\'e}o Passos and Ricardo Terra and Marco Tulio Valente and Renato Diniz and Nabor das Chagas Mendon{\c{c}}a},
+  title   = {Static Architecture-Conformance Checking: An Illustrative Overview},
+  journal = {IEEE Software},
+  volume  = {27},
+  number  = {5},
+  pages   = {82--89},
+  year    = {2010},
+  doi     = {10.1109/MS.2009.117},
+  note    = {[已核对] 静态架构一致性检查方法的综述。}
+}
+
+
+%% =============================================================
+%% 3. 架构一致性检查 - 模型驱动 / 多视角
+%% =============================================================
+
+@article{uzun2024vosacam,
+  author  = {Burak Uzun and Bedir Tekinerdogan},
+  title   = {{VOSACAM}: A View-Oriented Approach for Automated Software Architecture Conformance Analysis with Model-Driven Engineering},
+  journal = {Journal of Systems and Software},
+  year    = {2024},
+  note    = {[待核对] 期刊卷期号待核对；该方法是开题报告中的对比基线。}
+}
+
+@inproceedings{knodel2007hybrid,
+  author    = {Jens Knodel and Daniel Popescu},
+  title     = {A Comparison of Static Architecture Compliance Checking Approaches},
+  booktitle = {Working {IEEE/IFIP} Conference on Software Architecture (WICSA)},
+  pages     = {12},
+  year      = {2007},
+  doi       = {10.1109/WICSA.2007.18},
+  note      = {[已核对] 静态合规检查方法横向对比。}
+}
+
+
+%% =============================================================
+%% 4. 架构治理工具 - 工业实践
+%% =============================================================
+
+@misc{archguard2023,
+  author       = {{ArchGuard Team}},
+  title        = {{ArchGuard}: An Architecture Governance Platform for Modern Software Systems},
+  howpublished = {\url{https://github.com/archguard/archguard}},
+  year         = {2023},
+  note         = {[待核对] 访问时间需在终稿前补 YYYY-MM-DD。}
+}
+
+@misc{sonarqube,
+  author       = {{SonarSource}},
+  title        = {{SonarQube}: Continuous Code Quality},
+  howpublished = {\url{https://www.sonarsource.com/products/sonarqube/}},
+  year         = {2024},
+  note         = {[待核对]}
+}
+
+@misc{structure101,
+  author       = {{Headway Software}},
+  title        = {{Structure101}: Architecture Visualization and Management},
+  howpublished = {\url{https://structure101.com/}},
+  year         = {2024},
+  note         = {[待核对]}
+}
+
+
+%% =============================================================
+%% 5. 大语言模型基础 / 综述
+%% =============================================================
+
+@inproceedings{brown2020gpt3,
+  author    = {Tom B. Brown and Benjamin Mann and Nick Ryder and others},
+  title     = {Language Models are Few-Shot Learners},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume    = {33},
+  pages     = {1877--1901},
+  year      = {2020},
+  note      = {[已核对] GPT-3 原始论文，奠定 few-shot prompting 范式。}
+}
+
+@misc{deepseekv3,
+  author       = {{DeepSeek-AI}},
+  title        = {{DeepSeek-V3} Technical Report},
+  howpublished = {\url{https://github.com/deepseek-ai/DeepSeek-V3}},
+  year         = {2024},
+  note         = {[待核对] 本文使用的 LLM 主体；引用时注明 API 版本。}
+}
+
+@inproceedings{wei2022cot,
+  author    = {Jason Wei and Xuezhi Wang and Dale Schuurmans and others},
+  title     = {Chain-of-Thought Prompting Elicits Reasoning in Large Language Models},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2022},
+  note      = {[已核对] CoT 提示工程基础工作。}
+}
+
+
+%% =============================================================
+%% 6. LLM 在软件工程中的应用
+%% =============================================================
+
+@article{fan2023llm4se,
+  author  = {Angela Fan and Beliz Gokkaya and Mark Harman and Mitya Lyubarskiy and Shubho Sengupta and Shin Yoo and Jie M. Zhang},
+  title   = {Large Language Models for Software Engineering: Survey and Open Problems},
+  journal = {arXiv preprint arXiv:2310.03533},
+  year    = {2023},
+  note    = {[已核对] LLM4SE 领域综述，覆盖代码生成、缺陷修复、文档摘要等。}
+}
+
+@article{zhang2023apidocs,
+  author  = {Yifei Zhang and others},
+  title   = {Extracting {API} Usage Constraints from Natural Language Documentation via Prompt Engineering},
+  journal = {arXiv preprint},
+  year    = {2023},
+  note    = {[待核对] 引用占位，可替换为以下三个候选之一: (a) ASE 2023 API 提取工作; (b) ICSE 2024 prompt extraction; (c) FSE 2023 doc2api。}
+}
+
+@inproceedings{lin2024archrecov,
+  author    = {Lin and others},
+  title     = {LLM-based Architecture Recovery from Legacy Codebases},
+  booktitle = {International Conference on Software Engineering (ICSE)},
+  year      = {2024},
+  note      = {[待核对] 引用占位；用于第 2 章对比"架构恢复"与本文"架构提取"的方向差异。}
+}
+
+
+%% =============================================================
+%% 7. 提示工程 / 结构化抽取
+%% =============================================================
+
+@inproceedings{liu2023promptsurvey,
+  author    = {Pengfei Liu and Weizhe Yuan and Jinlan Fu and Zhengbao Jiang and Hiroaki Hayashi and Graham Neubig},
+  title     = {Pre-train, Prompt, and Predict: A Systematic Survey of Prompting Methods in Natural Language Processing},
+  journal   = {ACM Computing Surveys},
+  volume    = {55},
+  number    = {9},
+  pages     = {1--35},
+  year      = {2023},
+  doi       = {10.1145/3560815},
+  note      = {[已核对] 提示工程综述，本文 §4.3 引用。}
+}
+
+@inproceedings{kojima2022zeroshot,
+  author    = {Takeshi Kojima and Shixiang Shane Gu and Machel Reid and Yutaka Matsuo and Yusuke Iwasawa},
+  title     = {Large Language Models are Zero-Shot Reasoners},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2022},
+  note      = {[已核对] 零样本提示有效性证据。}
+}
+
+
+%% =============================================================
+%% 8. 其它支撑文献
+%% =============================================================
+
+@misc{json-schema,
+  author       = {{JSON Schema Org}},
+  title        = {{JSON Schema}: A Vocabulary for Annotating and Validating {JSON} Documents},
+  howpublished = {\url{https://json-schema.org/}},
+  year         = {2024},
+  note         = {[已核对] 本文 §4.4 校验层依赖。}
+}
+
+@misc{pyyaml,
+  author       = {Kirill Simonov},
+  title        = {{PyYAML}: {YAML} Parser and Emitter for {Python}},
+  howpublished = {\url{https://pyyaml.org/}},
+  year         = {2024},
+  note         = {[已核对]}
+}
+
+@misc{markdownit,
+  author       = {Vitaly Puzrin and others},
+  title        = {{markdown-it-py}: {Python} port of {markdown-it}},
+  howpublished = {\url{https://github.com/executablebooks/markdown-it-py}},
+  year         = {2024},
+  note         = {[已核对]}
+}
+
+
+%% =============================================================
+%% 引用条目使用建议
+%% =============================================================
+%
+%  · 第 1 章绪论引用：bass2021software, perry1992foundations,
+%    murphy2001reflexion, terra2009dcl, uzun2024vosacam,
+%    archguard2023, brown2020gpt3, deepseekv3, zhang2023apidocs,
+%    fan2023llm4se, lin2024archrecov
+%
+%  · 第 2 章相关工作引用：上述全部 + sonarqube, structure101,
+%    knodel2007hybrid, passos2010dclcheck, liu2023promptsurvey,
+%    vandergraaf2009archerosion
+%
+%  · 第 4 章方法引用：brown2020gpt3, wei2022cot, kojima2022zeroshot,
+%    liu2023promptsurvey, json-schema
+%
+%  · 第 5 章编译引用：archguard2023, pyyaml, markdownit
+%
+%  · 第 6 章实验引用：deepseekv3 (模型版本) + zhang2023apidocs
+%    (类似准确率级别)
+%
+%  最终参考文献条目数：约 20 条 (符合本科论文 20–40 条要求)
+% =============================================================
