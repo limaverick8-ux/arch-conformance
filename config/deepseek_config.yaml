@@ -1,0 +1,52 @@
+# ============================================================
+# DeepSeek-V3 API 配置
+# ============================================================
+# 敏感字段（api_key）通过环境变量 DEEPSEEK_API_KEY 注入，
+# 此文件仅存放非敏感的模型与调用参数。
+# ------------------------------------------------------------
+
+api:
+  # 端点；可被环境变量 DEEPSEEK_API_BASE 覆盖
+  base_url: "https://api.deepseek.com/v1"
+  # OpenAI 兼容协议下的 chat 路径
+  chat_endpoint: "/chat/completions"
+  # 环境变量名（runtime 由 llm_client 读取）
+  api_key_env: "DEEPSEEK_API_KEY"
+
+model:
+  # DeepSeek-V3 模型名（按官方文档为 "deepseek-chat"）
+  name: "deepseek-chat"
+  # 强制 JSON 输出（DeepSeek 支持的 response_format）
+  response_format: "json_object"
+  # 上下文长度限制（参考值，仅用于本地预校验）
+  max_context_tokens: 128000
+
+# ------------------------------------------------------------
+# 采样参数：低温度以保证结构化输出的稳定性
+# ------------------------------------------------------------
+sampling:
+  temperature: 0.0
+  top_p: 1.0
+  max_tokens: 4096
+  # 出于稳定性，关闭流式
+  stream: false
+
+# ------------------------------------------------------------
+# 网络与重试
+# ------------------------------------------------------------
+network:
+  connect_timeout: 10      # 秒
+  read_timeout: 120
+  max_retries: 3
+  backoff_factor: 2.0      # 指数退避基数
+  retry_on_status: [429, 500, 502, 503, 504]
+
+# ------------------------------------------------------------
+# 提示词资源（相对 settings.paths.prompts_dir）
+# ------------------------------------------------------------
+prompts:
+  system_prompt_file: "system_prompt.txt"
+  task_instruction_file: "task_instruction.txt"
+  few_shot_file: "few_shot_examples.json"
+  # 注入到用户消息中的占位符
+  document_placeholder: "{{DOCUMENT}}"

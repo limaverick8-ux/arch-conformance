@@ -1,0 +1,73 @@
+# ============================================================
+# DongSQL Arch Conformance - 全局配置
+# ============================================================
+# 所有模块通过 config.settings.yaml 统一获取路径、阈值、开关
+# 路径支持相对（基于 project_root）或绝对路径
+
+project:
+  name: "dongsql-arch-conformance"
+  version: "0.1.0"
+  # 项目根目录，可被环境变量 PROJECT_ROOT 覆盖
+  root: "/home/dongsql-arch-conformance"
+
+# ------------------------------------------------------------
+# 目录布局
+# ------------------------------------------------------------
+paths:
+  prompts_dir: "prompts"
+  datasets_dir: "datasets"
+  docs_dir: "datasets/docs"
+  golden_dir: "datasets/golden"
+  output_dir: "outputs"             # 运行产物目录（首次运行自动创建）
+  extracted_json_dir: "outputs/extracted"
+  compiled_scl_dir: "outputs/scl"
+  reports_dir: "outputs/reports"
+  logs_dir: "outputs/logs"
+
+# ------------------------------------------------------------
+# 提取阶段（extractor）
+# ------------------------------------------------------------
+extractor:
+  # 支持的规则段落标题（Markdown 中的二级或三级标题文本）
+  rule_section_headings:
+    - "层间依赖规则"
+    - "包隔离规则"
+    - "依赖约束"
+  # 最大重试次数：当 LLM 输出非合法 JSON 时
+  max_retries: 3
+  # 当所有重试失败后是否抛错；false 则记录并跳过
+  fail_on_invalid_json: true
+  # 是否启用 few-shot 示例
+  use_few_shot: true
+
+# ------------------------------------------------------------
+# 编译阶段（compiler）
+# ------------------------------------------------------------
+compiler:
+  # SCL 规则文件输出格式：yaml | json
+  output_format: "yaml"
+  # 默认的层 → 包名正则映射（可被项目级配置覆盖）
+  default_layer_patterns:
+    controller: ".*\\.controller(\\..*)?"
+    service:    ".*\\.service(\\..*)?"
+    repository: ".*\\.repository(\\..*)?"
+    domain:     ".*\\.domain(\\..*)?"
+    dto:        ".*\\.dto(\\..*)?"
+
+# ------------------------------------------------------------
+# 评估阶段（eval）
+# ------------------------------------------------------------
+evaluation:
+  # 计算 F1 时的 beta 值，1.0 = 标准 F1
+  f_beta: 1.0
+  # 字段级比较时是否忽略大小写
+  ignore_case: true
+
+# ------------------------------------------------------------
+# 日志
+# ------------------------------------------------------------
+logging:
+  level: "INFO"          # DEBUG / INFO / WARNING / ERROR
+  format: "%(asctime)s [%(levelname)s] %(name)s - %(message)s"
+  to_file: true
+  file_name: "app.log"
